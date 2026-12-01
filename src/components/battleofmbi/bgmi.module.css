@@ -1,0 +1,391 @@
+/* Battle of MBI — gaming theme (scoped to /battleofmbi). */
+
+.root {
+  --bg: #050608;
+  --panel: #0d0f13;
+  --panel-2: #14171d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hot: rgba(255, 90, 31, 0.45);
+  --text: #eef1f5;
+  --muted: #8b93a1;
+  --hot: #ff5a1f;
+  --blood: #e3262f;
+  --hazard: #ffc400;
+  --neon: #37e2ff;
+  --win: #7dff6a;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(227, 38, 47, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255, 90, 31, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: var(--font-rajdhani), var(--font-manrope), sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CRT scanlines + grain over the whole page */
+.root::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+.display {
+  font-family: var(--font-orbitron), var(--font-space-grotesk), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Angled "cut corner" panel */
+.panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  position: relative;
+}
+
+.panelHot {
+  composes: panel;
+  border-color: var(--line-hot);
+  box-shadow: inset 0 0 40px rgba(255, 90, 31, 0.08);
+}
+
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hazard) 0 14px,
+    #0b0b0b 14px 28px
+  );
+}
+
+.hazardThin {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--hazard) 0 8px, transparent 8px 16px);
+  opacity: 0.85;
+}
+
+/* Primary CTA */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: linear-gradient(90deg, var(--hot), var(--hazard));
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 90, 31, 0.55));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1) brightness(0.55);
+}
+
+.btnGhost {
+  composes: btn;
+  color: var(--text);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-hot);
+}
+
+.btnGhost:hover:not(:disabled) {
+  background: rgba(255, 90, 31, 0.12);
+}
+
+.btnDanger {
+  composes: btn;
+  background: linear-gradient(90deg, #8f0f16, var(--blood));
+  color: #fff;
+}
+
+.input {
+  width: 100%;
+  background: #08090c;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--hot);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18);
+}
+
+.label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+.chipHot {
+  composes: chip;
+  border-color: var(--line-hot);
+  color: var(--hot);
+}
+
+.chipLive {
+  composes: chip;
+  border-color: rgba(125, 255, 106, 0.4);
+  color: var(--win);
+}
+
+.chipDead {
+  composes: chip;
+  border-color: rgba(227, 38, 47, 0.45);
+  color: #ff6b72;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+/* Glitch title */
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  text-shadow: 0 0 28px rgba(255, 90, 31, 0.45);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.glitch::before {
+  color: var(--neon);
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 60% 0);
+  animation: glitchTop 3.2s infinite steps(1);
+  opacity: 0.8;
+}
+
+.glitch::after {
+  color: var(--blood);
+  transform: translate(2px, 0);
+  clip-path: inset(55% 0 0 0);
+  animation: glitchBottom 2.6s infinite steps(1);
+  opacity: 0.8;
+}
+
+@keyframes glitchTop {
+  0%, 88%, 100% { transform: translate(0, 0); }
+  90% { transform: translate(-4px, -1px); }
+  94% { transform: translate(3px, 1px); }
+}
+
+@keyframes glitchBottom {
+  0%, 84%, 100% { transform: translate(0, 0); }
+  86% { transform: translate(4px, 1px); }
+  91% { transform: translate(-3px, 0); }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-hot);
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.25) contrast(1.15) brightness(0.55);
+  transform: scale(1.06);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 90% at 75% 40%, rgba(227, 38, 47, 0.35), transparent 60%),
+    linear-gradient(90deg, rgba(5, 6, 8, 0.96) 0%, rgba(5, 6, 8, 0.7) 45%, rgba(5, 6, 8, 0.25) 100%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 40%);
+}
+
+@keyframes drift {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2%, -1%, 0); }
+}
+
+/* Rotating scope reticle decoration */
+.reticle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Match card */
+.card {
+  composes: panel;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-hot);
+  box-shadow: 0 18px 50px rgba(255, 90, 31, 0.12);
+}
+
+.cardImage {
+  position: relative;
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.2) contrast(1.1);
+}
+
+.cardImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--panel) 0%, rgba(13, 15, 19, 0.3) 55%, rgba(227, 38, 47, 0.12) 100%);
+}
+
+.slotBar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.slotFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--hot), var(--hazard));
+  box-shadow: 0 0 12px rgba(255, 90, 31, 0.6);
+}
+
+.countdown {
+  font-family: var(--font-orbitron), monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--hazard);
+  text-shadow: 0 0 12px rgba(255, 196, 0, 0.45);
+}
+
+.rank1 { color: #ffd34d; text-shadow: 0 0 16px rgba(255, 211, 77, 0.6); }
+.rank2 { color: #d9e2ec; text-shadow: 0 0 12px rgba(217, 226, 236, 0.45); }
+.rank3 { color: #ff9a5a; text-shadow: 0 0 12px rgba(255, 154, 90, 0.45); }
+
+.navLink {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.4rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navLink:hover,
+.navActive {
+  color: var(--text);
+  border-bottom-color: var(--hot);
+}
+
+.ticker {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker 28s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.tapTeam {
+  composes: panel;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tapTeam:hover {
+  border-color: var(--line-hot);
+}
+
+.tapTeamOn {
+  composes: tapTeam;
+  border-color: var(--hot);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.18), var(--panel));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage, .reticle, .ticker, .dot, .glitch::before, .glitch::after {
+    animation: none;
+  }
+}

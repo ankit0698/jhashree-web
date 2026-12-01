@@ -74,6 +74,12 @@ export default function AdminShell({
               Surveys and registrations
             </Link>
             <Link
+              href="/battleofmbi/admin"
+              className="admin-button border-white/15 bg-white/[0.05] text-[var(--hero-muted)] hover:border-[var(--accent)] hover:text-white"
+            >
+              Battle of MBI
+            </Link>
+            <Link
               href="/"
               className="admin-button hidden border-white/15 bg-white/[0.05] text-[var(--hero-muted)] hover:border-[var(--accent)] hover:text-white md:inline-flex"
             >

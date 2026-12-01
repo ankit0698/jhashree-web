@@ -7,3 +7,7 @@ export function getRazorpayKeyId() {
 export function getRazorpayKeySecret() {
   return requireEnvironmentVariable("RAZORPAY_KEY_SECRET");
 }
+
+export function getRazorpayWebhookSecret() {
+  return requireEnvironmentVariable("RAZORPAY_WEBHOOK_SECRET");
+}
